@@ -417,6 +417,47 @@
         .contact-row { grid-template-columns: 1fr; gap: 4px; }
       }
     </style>
+  
+    <style id="sleek-preview">
+      :root { --ink-dim: #c9c0ae; --ink-faint: #9a917e; }
+      /* rounded, lifted gallery tiles */
+      .piece .frame {
+        border-radius: 18px;
+        overflow: hidden;
+        transition: transform .45s cubic-bezier(.2,.7,.2,1), border-color .45s, box-shadow .45s;
+      }
+      .piece:hover .frame {
+        transform: translateY(-6px);
+        border-color: rgba(201,164,92,.65);
+        box-shadow: 0 24px 50px rgba(0,0,0,.55), 0 0 0 1px rgba(201,164,92,.15);
+      }
+      /* zoom videos to crop out baked-in blurred filler bars */
+      .piece .frame video {
+        transform: scale(1.62);
+        transition: transform .8s cubic-bezier(.2,.7,.2,1);
+      }
+      .piece:hover .frame video { transform: scale(1.72); }
+      .piece figcaption { min-height: 3.4em; }
+      /* hero frame matches */
+      .hero-frame { border-radius: 20px; overflow: hidden; }
+      .hero-frame video { transform: scale(1.62); }
+      /* buttons pill + glow */
+      .btn { border-radius: 999px !important; transition: transform .3s, box-shadow .3s, background .3s, color .3s; }
+      .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(201,164,92,.25); }
+      /* nav underline sweep */
+      header nav a { position: relative; }
+      header nav a::after {
+        content: ""; position: absolute; left: 0; bottom: -4px; height: 1px; width: 100%;
+        background: var(--gold); transform: scaleX(0); transform-origin: right;
+        transition: transform .35s cubic-bezier(.2,.7,.2,1);
+      }
+      header nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+      /* section subtitle wrap */
+      .section-head p { max-width: 34rem; }
+      /* service rows hover */
+      .service { transition: background .35s; border-radius: 12px; }
+      .service:hover { background: rgba(201,164,92,.05); }
+    </style>
   </head>
   <body>
     
@@ -594,9 +635,9 @@
   <h2 style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(2rem,5vw,3rem);margin:0 0 1rem;">Pay an Invoice</h2>
   <p style="max-width:34rem;margin:0 auto 2.5rem;line-height:1.7;opacity:.85;">The fastest way to pay is Zelle — no fees, straight from your bank app. Please include your invoice number in the payment note.</p>
 
-  <div style="display:inline-block;background:linear-gradient(160deg,rgba(109,30,212,.18),rgba(109,30,212,.05));border:1px solid rgba(150,90,255,.45);border-radius:16px;padding:2rem 2.75rem;box-shadow:0 20px 60px rgba(0,0,0,.5);">
+  <div style="display:inline-block;background:linear-gradient(165deg,#1e1b17,#14120e);border:1px solid rgba(201,164,92,.4);border-radius:18px;padding:2rem 2.75rem;box-shadow:0 20px 60px rgba(0,0,0,.5);">
     <svg width="150" height="54" viewBox="0 0 150 54" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Zelle">
-        <rect x="1" y="1" width="52" height="52" rx="13" fill="#6d1ed4"/>
+        <rect x="1" y="1" width="52" height="52" rx="13" fill="#4a2a7a"/>
         <path d="M14 16h26l-17 22h17v6H14l17-22H14z" fill="#fff"/>
         <text x="63" y="38" font-family="Jost,Helvetica,Arial,sans-serif" font-size="27" font-weight="600" fill="#fff" letter-spacing=".5">Zelle</text>
       </svg>
